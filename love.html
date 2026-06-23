@@ -438,7 +438,7 @@
         <div class="glow-2"></div>
 
         <div class="content">
-            <div class="date-badge">💫 23 июня 2025 — 23 июня 2026 💫</div>
+            <div class="date-badge">💫 2 июля 2025 — 2 июля 2026 💫</div>
 
             <h1 class="title">
                 Мой любимый<br>Никита <span class="heart-icon">❤️</span>
@@ -457,7 +457,7 @@
 
             <div class="counter">
                 <div class="counter-item">
-                    <span class="counter-number">365</span>
+                    <span class="counter-number" id="daysCounter">365</span>
                     <span class="counter-label">Дней вместе</span>
                 </div>
                 <div class="counter-item">
@@ -673,6 +673,13 @@
     </div>
 
     <script>
+        // Автоматический расчёт дней от 2 июля 2025
+        const startDate = new Date('2025-07-02');
+        const today = new Date();
+        const diffTime = today - startDate;
+        const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+        document.getElementById('daysCounter').textContent = diffDays;
+
         // Создание плавающих сердечек
         function createHearts() {
             const container = document.getElementById('heartsContainer');
